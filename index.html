@@ -268,18 +268,29 @@
         </div>
         <div class="bio">
           <p>
-            I am a second-year Ph.D. student at the
-            Institute of Software, Chinese Academy of Sciences and
-            University of Chinese Academy of Sciences (UCAS),
-            advised by <a href="https://scholar.google.com/citations?user=pA88bm4AAAAJ&hl=en" target="_blank">Prof. Xianpei Han</a>.
-            I received my B.Eng. from Beihang University in 2024.
+            I am an Ace Top Talent Intern at Xiaohongshu (RedNote) <a href="https://studio.dots.ai/">Dots</a>’s Post-training Team. I am a Ph.D. student at the Institute of Software, Chinese Academy of Sciences and University of Chinese Academy of Sciences (UCAS), advised by <a href="https://scholar.google.com/citations?user=pA88bm4AAAAJ&amp;hl=en">Prof. Xianpei Han</a>.
           </p>
           <p>
-            My research interests include Multimodal LLMs, LLM post-training, and agents.
+            My research spans foundation-model post-training, with <a href="https://scholar.google.com/citations?user=zf3LN0sAAAAJ&amp;hl=en" title="View Google Scholar profile"><span id="scholar-total"></span>citations on Google Scholar <img id="scholar-badge" src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fscholar.google.com%2Fcitations%3Fuser%3Dzf3LN0sAAAAJ%26hl%3Den&amp;query=%28%2F%2Ftable%5B%40id%3D%22gsc_rsb_st%22%5D%2F%2Ftd%5B%40class%3D%22gsc_rsb_std%22%5D%29%5B1%5D&amp;label=citations&amp;color=455985&amp;logo=Google+Scholar&amp;logoColor=8ab4f8&amp;labelColor=303747&amp;cacheSeconds=300" height="18" style="vertical-align: middle" alt="Google Scholar citation count"></a> across my publications. <a href="https://arxiv.org/pdf/2605.18740">Vision-OPD</a> ranked among the <strong><a href="https://yiming421.github.io/citation-leaderboard/leaderboard/?conference=NeurIPS&amp;year=2026">top 15 most-cited NeurIPS 2026 papers</a></strong>.
           </p>
           <p>
-            I have interned at Xiaohongshu Hi Lab.
+            Previously, I worked on <a href="https://studio.dots.ai/">Dots</a>’s <a href="https://www.google.com/search?q=IMO+2026">IMO 2026</a> project as a core contributor.
           </p>
+          <script>
+            const badge = document.getElementById('scholar-badge');
+            fetch(badge.src)
+              .then(response => response.text())
+              .then(svg => {
+                const title = new DOMParser().parseFromString(svg, 'image/svg+xml').querySelector('title');
+                const count = title?.textContent.match(/^citations: ([\d,]+)$/i);
+                if (count) {
+                  document.getElementById('scholar-total').textContent = Number(count[1].replaceAll(',', '')).toLocaleString('en-US') + ' ';
+                } else {
+                  badge.hidden = true;
+                }
+              })
+              .catch(() => {});
+          </script>
         </div>
       </div>
     </div>
