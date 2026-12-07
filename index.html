@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qianhao Yuan</title>
+<meta name="description" content="Qianhao Yuan's academic homepage">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1a1a1a;
+    --sub: #555;
+    --link: #1772d0;
+    --link-hover: #f09228;
+    --border: #e0e0e0;
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --max-w: 820px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--link); text-decoration: none; }
+  a:hover { color: var(--link-hover); }
+
+  /* nav */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .nav-name {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-name:hover { color: var(--link); }
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    margin-left: auto;
+  }
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--sub);
+  }
+  .nav-links a:hover { color: var(--link); }
+
+  /* main content */
+  .container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* about section */
+  .about {
+    display: flex;
+    gap: 36px;
+    align-items: flex-start;
+    padding: 48px 0 20px;
+  }
+  .profile-photo {
+    flex-shrink: 0;
+    width: 180px;
+    height: 180px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+  }
+  .about-text { flex: 1; }
+  .about-text h1 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .social-links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .social-links a {
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .bio { color: #333; }
+  .bio p { margin-bottom: 10px; }
+
+  /* divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  /* sections */
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  /* news */
+  .news-list {
+    list-style: none;
+    padding: 0;
+  }
+  .news-list li {
+    padding: 6px 0;
+    display: flex;
+    gap: 14px;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .news-date {
+    flex-shrink: 0;
+    color: var(--sub);
+    font-weight: 500;
+    width: 90px;
+  }
+
+  .news-list li.news-hidden { display: none; }
+  .news-list li.news-hidden.news-show { display: flex; }
+  .news-toggle {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--link);
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .news-toggle:hover { color: var(--link-hover); }
+
+  /* publications */
+  .pub-legend {
+    font-size: 13px;
+    color: var(--sub);
+    margin-bottom: 12px;
+  }
+  .pub-filters {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .pub-filters span {
+    cursor: pointer;
+    padding-bottom: 2px;
+    color: var(--sub);
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .pub-filters span.active {
+    color: var(--link);
+    border-bottom-color: var(--link);
+  }
+  .pub-filters span:hover { color: var(--link); }
+
+  .pub-entry {
+    margin-bottom: 22px;
+    line-height: 1.65;
+  }
+  .pub-entry.hidden { display: none; }
+  .pub-title {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 15px;
+  }
+  .pub-title a { color: var(--text); }
+  .pub-title a:hover { color: var(--link); }
+  .pub-authors {
+    font-size: 14px;
+    color: #444;
+  }
+  .pub-authors .me { font-weight: 600; }
+  .pub-venue {
+    font-size: 14px;
+    color: var(--sub);
+  }
+  .pub-venue em {
+    font-style: normal;
+    font-weight: 600;
+    color: #333;
+  }
+  .pub-links {
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .pub-links a {
+    margin-right: 10px;
+    font-weight: 500;
+  }
+
+  /* footer */
+  footer {
+    margin-top: 60px;
+    padding: 24px;
+    text-align: center;
+    color: var(--sub);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* responsive */
+  @media (max-width: 640px) {
+    .about {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .social-links { justify-content: center; }
+    .about-text h1 { font-size: 24px; }
+    .profile-photo { width: 150px; height: 150px; }
+    .bio { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-name">Qianhao Yuan</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#publications">Publications</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about">
+      <img src="photo.jpg" alt="Qianhao Yuan" class="profile-photo">
+      <div class="about-text">
+        <h1>Qianhao Yuan</h1>
+        <div class="social-links">
+          <a href="mailto:yuanqianhao2024@iscas.ac.cn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Email</a>
+          <a href="https://scholar.google.com/citations?user=zf3LN0sAAAAJ&hl=en" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg> Google Scholar</a>
+          <a href="https://github.com/YqiAnH" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12 24 5.37 18.63 0 12 0z"/></svg> GitHub</a>
+        </div>
+        <div class="bio">
+          <p>
+            I am a second-year Ph.D. student at the
+            Institute of Software, Chinese Academy of Sciences and
+            University of Chinese Academy of Sciences (UCAS),
+            advised by <a href="https://scholar.google.com/citations?user=pA88bm4AAAAJ&hl=en" target="_blank">Prof. Xianpei Han</a>.
+            I received my B.Eng. from Beihang University in 2024.
+          </p>
+          <p>
+            My research interests include Multimodal LLMs, LLM post-training, and agents.
+          </p>
+          <p>
+            I have interned at Xiaohongshu Hi Lab.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- NEWS -->
+  <section id="news">
+    <h2 class="section-title">News</h2>
+    <ul class="news-list">
+      <li><span class="news-date">2026.05</span><span>One paper accepted to <strong>KDD 2026</strong>.</span></li>
+      <li><span class="news-date">2026.05</span><span>One paper accepted to <strong>ICML 2026</strong>.</span></li>
+      <li><span class="news-date">2026.04</span><span>Two papers accepted to <strong>ACL 2026</strong>.</span></li>
+      <li class="news-hidden"><span class="news-date">2025.08</span><span>One paper accepted to <strong>EMNLP 2025</strong>.</span></li>
+      <li class="news-hidden"><span class="news-date">2025.06</span><span>One paper accepted to <strong>ICCV 2025</strong>.</span></li>
+      <li class="news-hidden"><span class="news-date">2025.05</span><span>One paper accepted to <strong>ACL 2025</strong>.</span></li>
+    </ul>
+    <div class="news-toggle" onclick="toggleNews()">[All]</div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <h2 class="section-title">Publications</h2>
+    <p class="pub-legend">* Equal Contribution</p>
+    <div class="pub-entry" data-year="2026">
+      <div class="pub-title">Vision-OPD: Learning to See Fine Details for Multimodal LLMs via On-Policy Self-Distillation</div>
+      <div class="pub-authors"><span class="me">Qianhao Yuan</span>, Jie Lou, Xing Yu, Hongyu Lin, Le Sun, Xianpei Han, Yaojie Lu</div>
+      <div class="pub-venue"><em>arXiv</em>, 2026</div>
+      <div class="pub-links"><a href="https://arxiv.org/pdf/2605.18740" target="_blank">[pdf]</a> <a href="https://github.com/VisionOPD/Vision-OPD" target="_blank">[code]</a></div>
+    </div>
+
+    <div class="pub-entry" data-year="2026">
+      <div class="pub-title">MemSearcher: Training LLMs to Reason, Search and Manage Memory via End-to-End Reinforcement Learning</div>
+      <div class="pub-authors"><span class="me">Qianhao Yuan</span>, Jie Lou, Zichao Li, Jiawei Chen, Yaojie Lu, Hongyu Lin, Le Sun, Debing Zhang, Xianpei Han</div>
+      <div class="pub-venue"><em>ACL</em>, 2026</div>
+      <div class="pub-links"><a href="https://arxiv.org/pdf/2511.02805" target="_blank">[pdf]</a></div>
+    </div>
+
+    <div class="pub-entry" data-year="2026">
+      <div class="pub-title">DeepPresenter: Environment-Grounded Reflection for Agentic Presentation Generation</div>
+      <div class="pub-authors">Hao Zheng*, Guozhao Mo*, Xinru Yan, <span class="me">Qianhao Yuan</span>, Wenkai Zhang, Xuanang Chen, Yaojie Lu, Hongyu Lin, Xianpei Han, Le Sun</div>
+      <div class="pub-venue"><em>ACL</em>, 2026</div>
+      <div class="pub-links"><a href="https://arxiv.org/pdf/2602.22839" target="_blank">[pdf]</a> <a href="https://github.com/icip-cas/pptagent" target="_blank">[code]</a></div>
+    </div>
+
+    <div class="pub-entry" data-year="2026">
+      <div class="pub-title">LiveMCPBench: Can Agents Navigate an Ocean of MCP Tools?</div>
+      <div class="pub-authors">Guozhao Mo, Wenliang Zhong, Jiawei Chen, <span class="me">Qianhao Yuan</span>, Xuanang Chen, Yaojie Lu, Hongyu Lin, Ben He, Xianpei Han, Le Sun</div>
+      <div class="pub-venue"><em>KDD</em>, 2026</div>
+      <div class="pub-links"><a href="https://arxiv.org/pdf/2508.01780" target="_blank">[pdf]</a> <a href="https://github.com/icip-cas/LiveMCPBench" target="_blank">[code]</a></div>
+    </div>
+
+    <div class="pub-entry" data-year="2026">
+      <div class="pub-title">Towards Multimodal Large Language Models with Both Training and Inference Efficiency</div>
+      <div class="pub-authors"><span class="me">Qianhao Yuan</span>, Yanjiang Liu, Guozhao Mo, Yaojie Lu, Hongyu Lin, Jia Zheng, Ben He, Xianpei Han, Le Sun</div>
+      <div class="pub-venue"><em>ICML</em>, 2026</div>
+      <div class="pub-links"><a href="https://openreview.net/pdf?id=GNgjw18LRq" target="_blank">[pdf]</a></div>
+    </div>
+
+    <div class="pub-entry" data-year="2025">
+      <div class="pub-title">ShortV: Efficient Multimodal Large Language Models by Freezing Visual Tokens in Ineffective Layers</div>
+      <div class="pub-authors"><span class="me">Qianhao Yuan</span>, Qingyu Zhang, Yanjiang Liu, Jiawei Chen, Yaojie Lu, Hongyu Lin, Jia Zheng, Xianpei Han, Le Sun</div>
+      <div class="pub-venue"><em>ICCV</em>, 2025</div>
+      <div class="pub-links"><a href="https://arxiv.org/pdf/2504.00502" target="_blank">[pdf]</a> <a href="https://github.com/icip-cas/ShortV" target="_blank">[code]</a></div>
+    </div>
+
+    <div class="pub-entry" data-year="2025">
+      <div class="pub-title">ShortGPT: Layers in Large Language Models Are More Redundant Than You Expect</div>
+      <div class="pub-authors">Xin Men*, Mingyu Xu*, Qi Zhang*, <span class="me">Qianhao Yuan*</span>, Bingning Wang, Hongyu Lin, Yaojie Lu, Xianpei Han, Weipeng Chen</div>
+      <div class="pub-venue"><em>ACL</em>, 2025</div>
+      <div class="pub-links"><a href="https://aclanthology.org/2025.findings-acl.1035.pdf" target="_blank">[pdf]</a></div>
+    </div>
+
+    <div class="pub-entry" data-year="2025">
+      <div class="pub-title">ConsistentChat: Building Skeleton-Guided Consistent Multi-Turn Dialogues for Large Language Models from Scratch</div>
+      <div class="pub-authors">Jiawei Chen*, Xinyan Guan*, <span class="me">Qianhao Yuan</span>, Guozhao Mo, Weixiang Zhou, Yaojie Lu, Hongyu Lin, Ben He, Le Sun, Xianpei Han</div>
+      <div class="pub-venue"><em>EMNLP</em>, 2025</div>
+      <div class="pub-links"><a href="https://arxiv.org/pdf/2506.03558" target="_blank">[pdf]</a> <a href="https://github.com/chenjiawei30/ConsistentChat" target="_blank">[code]</a></div>
+    </div>
+
+  </section>
+</div>
+
+<footer>
+  Last updated June 2026
+</footer>
+
+<script>
+function toggleNews() {
+  var items = document.querySelectorAll('.news-hidden');
+  var btn = document.querySelector('.news-toggle');
+  var expanded = items[0].classList.contains('news-show');
+  items.forEach(function(el) { el.classList.toggle('news-show', !expanded); });
+  btn.textContent = expanded ? '[All]' : '[Collapse]';
+}
+</script>
+
+</body>
+</html>
